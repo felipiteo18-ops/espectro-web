@@ -1,0 +1,85 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ESPECTRO — Asistente Local &amp; Web Oficial</title>
+  <style>
+    :root { --bg:#0b0d12; --card:#121620; --line:#1f2636; --txt:#f1f5f9; --muted:#8b95a5; --cyan:#38bdf8; --violet:#7c83fd; }
+    * { box-sizing:border-box; font-family:Inter,Segoe UI,system-ui,sans-serif; }
+    body { margin:0; background:radial-gradient(circle at 20% 0%, #141c2e, var(--bg) 55%); color:var(--txt); }
+    .wrap { max-width:1040px; margin:0 auto; padding:36px 20px 70px; }
+    .hero { display:flex; gap:20px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+    .bars { display:flex; gap:8px; align-items:center; height:64px; padding:12px; background:var(--card); border:1px solid var(--line); border-radius:16px; }
+    .bars i { display:block; width:8px; border-radius:999px; }
+    .bars i:nth-child(1){ height:20px; background:#7dd3fc; }
+    .bars i:nth-child(2){ height:38px; background:var(--cyan); }
+    .bars i:nth-child(3){ height:52px; background:var(--cyan); }
+    .bars i:nth-child(4){ height:32px; background:var(--violet); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin-top:24px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
+    .btn { display:inline-block; margin-top:14px; padding:11px 18px; border-radius:10px; background:var(--cyan); color:#0b0d12; font-weight:700; text-decoration:none; border:0; cursor:pointer; }
+    .btn.sec { background:#1b2232; color:var(--txt); border:1px solid var(--line); }
+    label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
+    input,select { width:100%; padding:9px 11px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--txt); }
+    pre { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:14px; color:#7dd3fc; overflow:auto; font-size:12px; }
+    .price { font-size:28px; font-weight:800; color:var(--cyan); margin:6px 0; }
+    ul { padding-left:18px; color:var(--muted); line-height:1.7; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div style="display:flex;gap:16px;align-items:center;">
+        <div class="bars"><i></i><i></i><i></i><i></i></div>
+        <div>
+          <h1 style="margin:0;font-size:32px;">ESPECTRO</h1>
+          <div style="color:var(--muted);">Asistente de voz local con huella vocal, lanzador de juegos y control sin consola.</div>
+        </div>
+      </div>
+      <div>
+        <a class="btn" href="../dist/espectro/espectro.exe" download>Descargar ESPECTRO</a>
+        <a class="btn sec" href="#planes">Ver Premium</a>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2 style="margin:0 0 8px;">Simulador en tiempo real</h2>
+        <label>Perfil / género de voz</label>
+        <select id="genero" onchange="syncSim()"><option value="femenino">Femenino</option><option value="masculino">Masculino</option><option value="neutro">Neutro</option></select>
+        <label>Modo de escucha</label>
+        <select id="modo" onchange="syncSim()"><option value="true">Solo responder a mi voz (huella)</option><option value="false">Cualquier voz</option></select>
+        <label>Alias de juego / app</label>
+        <input id="alias" value="valorant" oninput="syncSim()" />
+        <label>Ruta ejecutable</label>
+        <input id="ruta" value="C:\Riot Games\Riot Client\RiotClientServices.exe" oninput="syncSim()" />
+        <button class="btn sec" onclick="copyJson()">Copiar config.json</button>
+      </div>
+      <div class="card">
+        <h2 style="margin:0 0 8px;">Vista previa config.json</h2>
+        <pre id="preview"></pre>
+      </div>
+    </div>
+    <div id="planes" class="grid">
+      <div class="card">
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <ul><li>Lanzador sin PowerShell</li><li>Salida PlayStation Link / audio base</li><li>Hasta 3 apps o juegos</li></ul>
+      </div>
+      <div class="card" style="border-color:var(--violet);">
+        <h3>Premium</h3>
+        <div class="price">Pro</div>
+        <ul><li>Huella vocal estricta + umbral ajustable</li><li>Apps y juegos ilimitados con alias</li><li>Perfiles de voz y presets de escena</li><li>Instalador + actualizaciones automáticas</li></ul>
+      </div>
+    </div>
+  </div>
+  <script>
+    function syncSim(){
+      const obj = { nombre: "Espectro", voz: { genero: genero.value, solo_mi_voz: modo.value === "true", umbral: 0.78 }, apps_juegos: { [alias.value || "app"]: ruta.value } };
+      preview.textContent = JSON.stringify(obj, null, 2);
+    }
+    function copyJson(){ navigator.clipboard.writeText(preview.textContent); }
+    syncSim();
+  </script>
+</body>
+</html>
